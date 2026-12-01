@@ -1,0 +1,43 @@
+# Сборка сайта на GitHub (16 ГБ памяти) и выкладка готового результата на Vercel.
+# Сам Vercel сайт больше не собирает — только раздаёт готовые файлы.
+name: Deploy to Vercel
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: {}   # ручной запуск кнопкой «Run workflow» во вкладке Actions
+
+# если пока идёт сборка вы сделали ещё один пуш — старую сборку отменяем
+concurrency:
+  group: deploy-production
+  cancel-in-progress: true
+
+env:
+  VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+  VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+  # больше памяти для Node: на машине GitHub 16 ГБ
+  NODE_OPTIONS: --max-old-space-size=12288
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Установить зависимости
+        run: npm ci
+
+      - name: Получить настройки проекта из Vercel
+        run: npx --yes vercel@latest pull --yes --environment=production --token=${{ secrets.VERCEL_TOKEN }}
+
+      - name: Собрать сайт
+        run: npx --yes vercel@latest build --prod --token=${{ secrets.VERCEL_TOKEN }}
+
+      - name: Выложить на Vercel
+        run: npx --yes vercel@latest deploy --prebuilt --prod --archive=tgz --token=${{ secrets.VERCEL_TOKEN }}
