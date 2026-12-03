@@ -153,6 +153,14 @@ const getCategoryUrl = (cat: string) => `/category/${slugify(cat)}/`;
 								</div>
 							</div>
 						)}
+
+						{ads && (
+							<div class="sidebar-box ad-box" style="min-height:250px;padding:0.6rem;text-align:center;overflow:hidden">
+								<!-- Лада сайдбар (AlfaSense). Библиотека alfadart.lib уже подключена в <head> -->
+								<script is:inline src="https://cdn.alfasense.net/js/ad_23413.js" async></script>
+								<div id="alfadart_278732"></div>
+							</div>
+						)}
 						</div>
 					</aside>
 					)}
