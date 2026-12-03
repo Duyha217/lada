@@ -160,12 +160,12 @@ const getCategoryUrl = (cat: string) => `/category/${slugify(cat)}/`;
 			</div>
 		</main>
 
-		{related.length > 0 && (
+		{related.length > 5 && (
 			<section class="related-bottom">
 				<div class="container">
 					<h2 class="related-bottom-heading">📖 Читайте также</h2>
 					<div class="related-bottom-grid">
-						{related.map(item => (
+						{related.slice(5).map(item => (
 							<a href={`/docs/${item.slug}`} class="related-bottom-card">
 								<span class="related-bottom-title">{item.data.title}</span>
 								<span class="related-bottom-desc">{item.data.description.length > 110 ? item.data.description.slice(0, 107) + '…' : item.data.description}</span>
