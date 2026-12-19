@@ -115,7 +115,7 @@ const FAQ = [
 							<ul class="scn-list">
 								{s.items.slice(0, TAB_COUNT).map(p => (
 									<li>
-										<a href={`/docs/${p.id}`}>
+										<a href={`/docs/${p.id}/`}>
 											<span class="scn-item-title">{p.data.title}</span>
 											<span class="scn-item-cat">{p.data.category}</span>
 										</a>
@@ -167,7 +167,7 @@ const FAQ = [
 		</div>
 		<div class="grid feed-grid">
 			{latest.map(post => (
-				<a href={`/docs/${post.id}`} class="card feed-card" data-cat={post.data.category}>
+				<a href={`/docs/${post.id}/`} class="card feed-card" data-cat={post.data.category}>
 					<span class="badge">{post.data.category}</span>
 					<h3>{post.data.title}</h3>
 					<p class="card-desc">{post.data.description}</p>

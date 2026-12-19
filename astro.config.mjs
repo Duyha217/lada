@@ -71,6 +71,8 @@ function rehypeArticle() {
 
 export default defineConfig({
 	site: SITE,
+	// Единый адрес страниц со слэшем в конце (/docs/slug/) — без дублей /docs/slug
+	trailingSlash: 'always',
 	integrations: [sitemap()],
 	markdown: {
 		rehypePlugins: [rehypeArticle],
